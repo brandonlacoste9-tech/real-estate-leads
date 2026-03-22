@@ -4,13 +4,27 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import Landing from "./pages/Landing";
+import LeadWizard from "./pages/LeadWizard";
+import Dashboard from "./pages/Dashboard";
+import Pricing from "./pages/Pricing";
+import Checkout from "./pages/Checkout";
+import Profile from "./pages/Profile";
+import Analytics from "./pages/Analytics";
 import Home from "./pages/Home";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
+      <Route path={""} component={Landing} />
+      <Route path={"/wizard"} component={LeadWizard} />
+      <Route path={"/dashboard"} component={Dashboard} />
+      <Route path={"/pricing"} component={Pricing} />
+      <Route path={"/checkout"} component={Checkout} />
+      <Route path={"/profile"} component={Profile} />
+      <Route path={"/analytics"} component={Analytics} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -30,10 +44,12 @@ function App() {
         defaultTheme="light"
         // switchable
       >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+        <LanguageProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </LanguageProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
