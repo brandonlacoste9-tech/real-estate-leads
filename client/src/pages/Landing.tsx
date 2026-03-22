@@ -5,8 +5,8 @@ import { useLocation } from 'wouter';
 import { Globe } from 'lucide-react';
 
 export default function Landing() {
-  const { t } = useTranslation();
-  const { language, toggleLanguage } = useLanguage();
+  const { t, language } = useTranslation();
+  const { toggleLanguage } = useLanguage();
   const [, navigate] = useLocation();
 
   return (
